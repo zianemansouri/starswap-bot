@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: starswap
+    env: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python app.py
+    healthCheckPath: /
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: ADMIN_ID
+        sync: false
+      - key: BOT_NAME
+        value: StarSwap | تبديل النجوم
+      - key: RATE_USD_PER_STAR
+        value: "0.006"
+      - key: MIN_STARS
+        value: "100"
+      - key: MAX_STARS
+        value: "10000"
+      - key: DB_PATH
+        value: starswap.db
+      - key: AUTO_PAYOUT
+        value: "0"
